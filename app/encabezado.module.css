@@ -1,0 +1,212 @@
+.barra {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 60;
+  transition: background 420ms ease, box-shadow 420ms ease, padding 420ms ease;
+  padding: 20px 0;
+}
+
+.compacta {
+  background: rgba(58, 46, 38, 0.96);
+  padding: 10px 0;
+  box-shadow: 0 1px 0 rgba(251, 247, 241, 0.12);
+}
+
+.fila {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.marca {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  text-decoration: none;
+  color: var(--hueso);
+}
+
+.simbolo {
+  width: 26px;
+  height: 26px;
+  color: var(--hueso);
+}
+
+.simbolo svg {
+  width: 100%;
+  height: 100%;
+}
+
+.nombre {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 25px;
+  letter-spacing: 0.06em;
+  line-height: 1;
+}
+
+.navegacion {
+  display: flex;
+  gap: 34px;
+}
+
+.enlace {
+  position: relative;
+  color: var(--hueso);
+  text-decoration: none;
+  font-size: 13.5px;
+  letter-spacing: 0.04em;
+  padding-bottom: 3px;
+}
+
+.enlace::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 420ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.enlace:hover::after {
+  transform: scaleX(1);
+  transform-origin: left;
+}
+
+.derecha {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.boton {
+  background: var(--hueso);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 13px;
+  letter-spacing: 0.04em;
+  padding: 11px 24px;
+  border-radius: 999px;
+  transition: background 300ms ease, color 300ms ease;
+}
+
+.boton:hover {
+  background: var(--terracota);
+  color: var(--hueso);
+}
+
+.hamburguesa {
+  display: none;
+  width: 40px;
+  height: 34px;
+  background: none;
+  border: 0;
+  padding: 0;
+  position: relative;
+  color: var(--hueso);
+}
+
+.rayaUno,
+.rayaDos,
+.rayaUnoAbierta,
+.rayaDosAbierta {
+  position: absolute;
+  left: 8px;
+  width: 24px;
+  height: 1.5px;
+  background: currentColor;
+  transition: transform 380ms cubic-bezier(0.22, 0.8, 0.3, 1), opacity 240ms ease;
+}
+
+.rayaUno {
+  top: 13px;
+}
+
+.rayaDos {
+  top: 20px;
+}
+
+.rayaUnoAbierta {
+  top: 16px;
+  transform: rotate(45deg);
+}
+
+.rayaDosAbierta {
+  top: 16px;
+  transform: rotate(-45deg);
+}
+
+.panel {
+  position: fixed;
+  inset: 0;
+  background: var(--tinta);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 6px;
+  padding: 0 32px;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-8px);
+  transition: opacity 380ms ease, transform 380ms ease;
+}
+
+.panelAbierto {
+  opacity: 1;
+  pointer-events: auto;
+  transform: none;
+}
+
+.enlacePanel {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 36px;
+  color: var(--hueso);
+  text-decoration: none;
+  padding: 10px 0;
+  opacity: 0;
+  transform: translateY(14px);
+  transition: opacity 520ms ease, transform 520ms cubic-bezier(0.22, 0.8, 0.3, 1);
+}
+
+.panelAbierto .enlacePanel {
+  opacity: 1;
+  transform: none;
+}
+
+.botonPanel {
+  margin-top: 26px;
+  align-self: flex-start;
+  background: var(--hueso);
+  color: var(--tinta);
+  text-decoration: none;
+  font-size: 14px;
+  padding: 13px 26px;
+  border-radius: 999px;
+}
+
+@media (max-width: 900px) {
+  .navegacion {
+    display: none;
+  }
+  .boton {
+    display: none;
+  }
+  .hamburguesa {
+    display: block;
+  }
+  .barra {
+    padding: 14px 0;
+  }
+}
+
+@media (min-width: 901px) {
+  .panel {
+    display: none;
+  }
+}

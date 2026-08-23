@@ -1,0 +1,146 @@
+.banda {
+  background: var(--tinta);
+  color: var(--hueso);
+  padding: 96px 0;
+}
+
+.fila {
+  display: grid;
+  grid-template-columns: 1.05fr 0.95fr;
+  align-items: center;
+  gap: 60px;
+}
+
+.rotulo {
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+  color: rgba(251, 247, 241, 0.55);
+  margin: 0 0 18px;
+}
+
+.titulo {
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-weight: 300;
+  font-size: clamp(32px, 4.4vw, 52px);
+  line-height: 1.08;
+  margin: 0 0 20px;
+}
+
+.detalle {
+  color: rgba(251, 247, 241, 0.72);
+  font-size: 15px;
+  max-width: 46ch;
+  margin: 0;
+}
+
+.escenario {
+  position: relative;
+  height: 360px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.circulo,
+.halo {
+  position: absolute;
+  border-radius: 50%;
+  animation: respirar 12s cubic-bezier(0.4, 0, 0.35, 1) infinite;
+}
+
+.circulo {
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(251, 247, 241, 0.85);
+}
+
+.halo {
+  width: 210px;
+  height: 210px;
+  border: 1px solid rgba(162, 96, 60, 0.75);
+  animation-delay: 340ms;
+}
+
+@keyframes respirar {
+  0% {
+    transform: scale(0.62);
+    opacity: 0.45;
+  }
+  33% {
+    transform: scale(1.32);
+    opacity: 1;
+  }
+  50% {
+    transform: scale(1.32);
+    opacity: 1;
+  }
+  92% {
+    transform: scale(0.62);
+    opacity: 0.45;
+  }
+  100% {
+    transform: scale(0.62);
+    opacity: 0.45;
+  }
+}
+
+.leyendas {
+  position: relative;
+  display: block;
+  width: 100%;
+  text-align: center;
+  font-family: var(--font-newsreader), Georgia, serif;
+  font-size: 26px;
+  letter-spacing: 0.06em;
+}
+
+.leyendas span {
+  position: absolute;
+  left: 0;
+  right: 0;
+  opacity: 0;
+}
+
+.inhalar {
+  animation: mostrarInhalar 12s linear infinite;
+}
+
+.sostener {
+  animation: mostrarSostener 12s linear infinite;
+}
+
+.exhalar {
+  animation: mostrarExhalar 12s linear infinite;
+}
+
+@keyframes mostrarInhalar {
+  0%, 2% { opacity: 0; }
+  6%, 30% { opacity: 1; }
+  33%, 100% { opacity: 0; }
+}
+
+@keyframes mostrarSostener {
+  0%, 34% { opacity: 0; }
+  37%, 47% { opacity: 1; }
+  50%, 100% { opacity: 0; }
+}
+
+@keyframes mostrarExhalar {
+  0%, 51% { opacity: 0; }
+  55%, 86% { opacity: 1; }
+  90%, 100% { opacity: 0; }
+}
+
+@media (max-width: 900px) {
+  .fila {
+    grid-template-columns: 1fr;
+    gap: 34px;
+  }
+  .escenario {
+    height: 260px;
+  }
+  .banda {
+    padding: 72px 0;
+  }
+}
